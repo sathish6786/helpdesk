@@ -1,0 +1,162 @@
+{% extends "tickets/base.html" %}
+{% block content %}
+
+<div class="row justify-content-center animate__animated animate__fadeInUp">
+  <div class="col-md-10 col-lg-8">
+
+    <!-- Step 1: Category Selection -->
+    <div id="category-section" class="text-center">
+      <h3 class="fw-bold mb-4">Select Ticket Category</h3>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card p-5 shadow-lg border-0 rounded-4 category-card"
+               style="cursor:pointer; background: linear-gradient(135deg, #4e54c8, #8f94fb); color: white;"
+               onclick="selectCategory('IT')">
+            <h4 class="fw-bold">💻 IT Department</h4>
+            <p>Raise issues related to systems, software, or network.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card p-5 shadow-lg border-0 rounded-4 category-card"
+               style="cursor:pointer; background: linear-gradient(135deg, #00b09b, #96c93d); color: white;"
+               onclick="selectCategory('Maintenance')">
+            <h4 class="fw-bold">🔧 Maintenance</h4>
+            <p>Raise issues related to electrical, plumbing, or facility maintenance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Ticket Form -->
+    <div id="form-section" class="card shadow-lg border-0 rounded-4 p-4 mt-4 d-none">
+      <h3 class="text-center mb-4 fw-bold">
+        Raise a <span id="category-title"></span> Ticket
+      </h3>
+
+      {% if messages %}
+        {% for m in messages %}
+          <div class="alert alert-{{ m.tags|default:'info' }} alert-dismissible fade show">
+            {{ m }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="dept" id="hidden-dept">
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <input name="name" class="form-control form-control-lg" placeholder="Name *" required>
+          </div>
+          <div class="col-md-6">
+            <select name="branch" id="branch-select" class="form-select form-select-lg" required>
+              <option value="">Select Branch *</option>
+              <option>JSP FORD BGR SERVICE</option>
+              <option>JSP FORD CKPL SERVICE</option>
+              <option>JSP FORD ECT SERVICE</option>
+              <option>SPEEDY WHEELS HSR</option>
+              <option>JSP KIA HSR SALES</option>
+              <option>JSP KIA HSR SERVICE</option>
+              <option>JSP KIA BLR SALES</option>
+              <option>JSP KIA BLR SERVICE</option>
+              <option>JSP KIA SJPR SALES</option>
+              <option>JSP KIA DNM SERVICE</option>
+              <option>JSP KIA CPO</option>
+              <option>JSP KIA CKPL YARD</option>
+              <option>JSP JWELLERS</option>
+              <option>OTHERS</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <input name="email" type="email" class="form-control form-control-lg" placeholder="Email *" required>
+          </div>
+          <div class="col-md-6">
+            <input name="contact" class="form-control form-control-lg" placeholder="Contact">
+          </div>
+        </div>
+
+        <!-- Issue Category Dropdown -->
+        <div class="mb-3">
+          <select name="issue_category" id="issue-category" class="form-select form-select-lg" required>
+            <option value="">Select Issue Category *</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <textarea name="issue_description" rows="4" class="form-control form-control-lg"
+                    placeholder="Issue Description *" required></textarea>
+        </div>
+
+        <div class="mb-4">
+          <select name="priority" class="form-select form-select-lg">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+            <option value="Urgent">Urgent</option>
+          </select>
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <button type="button" class="btn btn-outline-secondary px-4 py-2 fw-bold" onclick="goBack()">
+            ← Back
+          </button>
+          <button type="submit" class="btn btn-primary px-4 py-2 fw-bold">
+            Submit Ticket
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Define issue categories for both departments
+  const issueCategories = {
+    "IT": [
+      "NETWORK ISSUE",
+      "PRINTER ISSUE",
+      "SYSTEM ISSUE",
+      "MAIL ISSUE",
+      "CCTV ISSUE",
+      "OTHERS"
+    ],
+    "Maintenance": [
+      "POWER LINE OR ELECTRICAL ISSUE",
+      "EQUIPMENT ISSUE",
+      "PLUMBING ISSUE",
+      "OTHERS"
+    ]
+  };
+
+  // Show appropriate form when department is chosen
+  function selectCategory(category) {
+    document.getElementById("category-section").classList.add("d-none");
+    document.getElementById("form-section").classList.remove("d-none");
+    document.getElementById("category-title").textContent = category;
+    document.getElementById("hidden-dept").value = category;
+
+    // Update issue category dropdown
+    const issueSelect = document.getElementById("issue-category");
+    issueSelect.innerHTML = '<option value="">Select Issue Category *</option>';
+    issueCategories[category].forEach(item => {
+      const opt = document.createElement("option");
+      opt.value = item;
+      opt.textContent = item;
+      issueSelect.appendChild(opt);
+    });
+  }
+
+  // Go back to department selection
+  function goBack() {
+    document.getElementById("form-section").classList.add("d-none");
+    document.getElementById("category-section").classList.remove("d-none");
+  }
+</script>
+
+{% endblock %}

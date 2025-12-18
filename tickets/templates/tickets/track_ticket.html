@@ -1,0 +1,50 @@
+{% extends "tickets/base.html" %}
+{% block content %}
+
+<div class="row justify-content-center animate__animated animate__fadeInUp">
+  <div class="col-md-7 col-lg-6">
+    <div class="card shadow-lg rounded-4 p-4">
+      <h3 class="text-center mb-4 fw-bold">Track Your Ticket</h3>
+
+      {% if messages %}
+        {% for m in messages %}
+          <div class="alert alert-{{ m.tags|default:'info' }} alert-dismissible fade show">
+            {{ m }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="post" class="mb-4">
+        {% csrf_token %}
+        <div class="mb-3">
+          <input type="text" name="ticket_id" class="form-control form-control-lg" placeholder="Enter Ticket ID" required>
+        </div>
+        <button type="submit" class="btn btn-gradient w-100 py-2 fw-bold text-white shadow-sm" 
+          style="background: linear-gradient(90deg, #4e54c8, #8f94fb); transition: transform 0.2s;">
+          Track
+        </button>
+      </form>
+
+      {% if ticket %}
+        <hr class="my-4">
+        <h5 class="text-center mb-3 fw-bold">Ticket Details</h5>
+        <ul class="list-group shadow-sm rounded-3">
+          <li class="list-group-item d-flex justify-content-between"><strong>ID:</strong> {{ ticket.ticket_id }}</li>
+          <li class="list-group-item d-flex justify-content-between"><strong>Name:</strong> {{ ticket.name }}</li>
+          <li class="list-group-item d-flex justify-content-between"><strong>Email:</strong> {{ ticket.email }}</li>
+          <li class="list-group-item d-flex justify-content-between"><strong>Contact:</strong> {{ ticket.contact }}</li>
+          <li class="list-group-item d-flex justify-content-between"><strong>Branch:</strong> {{ ticket.branch }}</li>
+          <li class="list-group-item d-flex justify-content-between"><strong>Dept:</strong> {{ ticket.dept }}</li>
+          <li class="list-group-item d-flex justify-content-between"><strong>Category:</strong> {{ ticket.issue_category }}</li>
+          <li class="list-group-item d-flex justify-content-between"><strong>Description:</strong> {{ ticket.issue_description }}</li>
+          <li class="list-group-item d-flex justify-content-between"><strong>Priority:</strong> {{ ticket.priority }}</li>
+          <li class="list-group-item d-flex justify-content-between"><strong>Status:</strong> {{ ticket.status }}</li>
+          <li class="list-group-item d-flex justify-content-between"><strong>Resolved Date:</strong> {{ ticket.date_resolved|default:"-" }}</li>
+        </ul>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

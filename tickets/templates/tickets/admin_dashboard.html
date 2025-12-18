@@ -1,0 +1,152 @@
+{% extends "tickets/base.html" %}
+{% block content %}
+
+<h2 class="mb-4 animate__animated animate__fadeInDown">Admin Dashboard</h2>
+
+<!-- ===== Summary Cards ===== -->
+<div class="row mb-4 g-3">
+  <div class="col-md-3">
+    <div class="card p-3 text-center text-white bg-primary animate__animated animate__fadeInUp">
+      <h5>Total Tickets</h5>
+      <p class="fs-3">{{ total_tickets }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center text-white bg-success animate__animated animate__fadeInUp animate__delay-1s">
+      <h5>Open Tickets</h5>
+      <p class="fs-3">{{ open_tickets }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center text-white bg-warning animate__animated animate__fadeInUp animate__delay-2s">
+      <h5>Resolved Tickets</h5>
+      <p class="fs-3">{{ resolved_tickets }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center text-white bg-danger animate__animated animate__fadeInUp animate__delay-3s">
+      <h5>Closed Tickets</h5>
+      <p class="fs-3">{{ closed_tickets }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- ------------------------------------- -->
+ <div class="d-flex justify-content-end mb-3 gap-2">
+  <a href="{% url 'tickets:export_excel' %}" class="btn btn-success">
+    📊 Download Excel
+  </a>
+  <a href="{% url 'tickets:export_pdf' %}" class="btn btn-danger">
+    🧾 Download PDF
+  </a>
+</div>
+
+ <!-- ------------------------------------ -->
+
+<!-- ===== IT Department Tickets ===== -->
+<div class="card shadow animate__animated animate__fadeInUp mb-5">
+  <div class="card-header bg-primary text-white">
+    <h4 class="mb-0">💻 IT Department Tickets</h4>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover table-bordered mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Timestamp</th>
+            <th>Name</th>
+            <th>Branch</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Date Resolved</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in tickets %}
+            {% if t.dept|lower == "it" %}
+              <tr class="align-middle">
+                <td>{{ t.ticket_id }}</td>
+                <td>{{ t.timestamp }}</td>
+                <td>{{ t.name }}</td>
+                <td>{{ t.branch }}</td>
+                <td>{{ t.email }}</td>
+                <td>{{ t.contact }}</td>
+                <td>{{ t.issue_category }}</td>
+                <td class="ticket-desc">{{ t.issue_description|truncatechars:150 }}</td>
+                <td>{{ t.priority }}</td>
+                <td>{{ t.status }}</td>
+                <td>{{ t.date_resolved|default:"-" }}</td>
+                <td>
+                  <a class="btn btn-sm btn-warning" href="{% url 'tickets:update_ticket' t.pk %}">Edit</a>
+                </td>
+              </tr>
+            {% endif %}
+          {% empty %}
+          <tr><td colspan="12" class="text-center py-3">No tickets found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Maintenance Department Tickets ===== -->
+<div class="card shadow animate__animated animate__fadeInUp">
+  <div class="card-header bg-success text-white">
+    <h4 class="mb-0">🔧 Maintenance Department Tickets</h4>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover table-bordered mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Timestamp</th>
+            <th>Name</th>
+            <th>Branch</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Date Resolved</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in tickets %}
+            {% if t.dept|lower == "maintenance" %}
+              <tr class="align-middle">
+                <td>{{ t.ticket_id }}</td>
+                <td>{{ t.timestamp }}</td>
+                <td>{{ t.name }}</td>
+                <td>{{ t.branch }}</td>
+                <td>{{ t.email }}</td>
+                <td>{{ t.contact }}</td>
+                <td>{{ t.issue_category }}</td>
+                <td class="ticket-desc">{{ t.issue_description|truncatechars:150 }}</td>
+                <td>{{ t.priority }}</td>
+                <td>{{ t.status }}</td>
+                <td>{{ t.date_resolved|default:"-" }}</td>
+                <td>
+                  <a class="btn btn-sm btn-warning" href="{% url 'tickets:update_ticket' t.pk %}">Edit</a>
+                </td>
+              </tr>
+            {% endif %}
+          {% empty %}
+          <tr><td colspan="12" class="text-center py-3">No tickets found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
